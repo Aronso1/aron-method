@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>THE ARON METHOD™ — Become Ungodly Rich & Attractive</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #f0d070;
+      --dark: #0a0804;
+      --cream: #f5efe0;
+      --red: #c0392b;
+      --off-white: #faf7f0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--dark);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    /* NOISE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+      position: relative;
+      background: radial-gradient(ellipse at 50% 0%, #2a1a00 0%, var(--dark) 65%);
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 600px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--dark);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      padding: 6px 18px;
+      border-radius: 2px;
+      margin-bottom: 28px;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 12vw, 10rem);
+      line-height: 0.88;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, #8a6010 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeDown 0.9s 0.1s ease both;
+      opacity: 0;
+    }
+
+    .hero-sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 3vw, 1.7rem);
+      color: var(--cream);
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeDown 0.9s 0.25s ease both;
+    }
+
+    .hero-desc {
+      max-width: 600px;
+      font-size: 1rem;
+      color: rgba(245,239,224,0.6);
+      margin-top: 14px;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeDown 0.9s 0.35s ease both;
+    }
+
+    .cta-wrap {
+      margin-top: 44px;
+      opacity: 0;
+      animation: fadeDown 0.9s 0.5s ease both;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-btn {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--dark);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 3px;
+      padding: 20px 52px;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 8px 40px rgba(201,168,76,0.35);
+    }
+    .cta-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 60px rgba(201,168,76,0.5);
+    }
+
+    .cta-note {
+      font-size: 0.75rem;
+      color: rgba(245,239,224,0.4);
+      letter-spacing: 1px;
+    }
+
+    /* floating dollars */
+    .float-items {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .float-item {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.07;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(110vh) rotate(0deg); opacity: 0.07; }
+      to   { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ===== SOCIAL PROOF BAR ===== */
+    .proof-bar {
+      background: var(--gold);
+      color: var(--dark);
+      padding: 14px 20px;
+      text-align: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 3px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .proof-ticker {
+      display: inline-block;
+      animation: ticker 18s linear infinite;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 90px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Bebas Neue', sans-serif;
+      color: var(--gold);
+      letter-spacing: 4px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 1;
+      margin-bottom: 30px;
+    }
+
+    /* ===== STORY / ABOUT ===== */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    @media (max-width: 680px) { .story-grid { grid-template-columns: 1fr; } }
+
+    .aron-photo {
+      background: linear-gradient(135deg, #1a1000, #2a1800);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 4px;
+      aspect-ratio: 3/4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .aron-photo::after {
+      content: 'ARON';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8));
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      letter-spacing: 8px;
+      color: var(--gold);
+      padding: 30px 0 16px;
+      text-align: center;
+    }
+    .crown-spin {
+      animation: spin 6s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .story-text p {
+      color: rgba(245,239,224,0.7);
+      line-height: 1.8;
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+    }
+    .story-text p strong {
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    /* ===== STATS ===== */
+    .stats-section {
+      background: linear-gradient(135deg, #120e00, #1a1400);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 4px;
+      padding: 60px 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 40px;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(245,239,224,0.5);
+      letter-spacing: 2px;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    /* ===== MODULES ===== */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .module-card {
+      background: linear-gradient(160deg, #140f00, #0e0b00);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 4px;
+      padding: 32px 28px;
+      transition: transform 0.2s, border-color 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .module-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .module-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201,168,76,0.5);
+    }
+    .module-card:hover::before { opacity: 1; }
+    .module-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: rgba(201,168,76,0.15);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .module-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+    .module-desc {
+      font-size: 0.88rem;
+      color: rgba(245,239,224,0.55);
+      line-height: 1.7;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials-section {
+      background: #070500;
+      padding: 90px 20px;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+    .testimonials-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .testi-card {
+      background: #0f0c02;
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 4px;
+      padding: 28px 24px;
+    }
+    .testi-stars {
+      color: var(--gold);
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+    .testi-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: rgba(245,239,224,0.8);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+    .testi-author {
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .testi-handle {
+      font-size: 0.72rem;
+      color: rgba(245,239,224,0.3);
+    }
+
+    /* ===== PRICING ===== */
+    .pricing-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .price-card {
+      background: #0f0c02;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 4px;
+      padding: 40px 32px;
+      text-align: center;
+      position: relative;
+    }
+    .price-card.featured {
+      background: linear-gradient(160deg, #1c1500, #120e00);
+      border-color: var(--gold);
+      transform: scale(1.03);
+    }
+    .featured-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--dark);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      padding: 4px 16px;
+      border-radius: 2px;
+    }
+    .price-tier {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .price-amount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      color: var(--cream);
+      line-height: 1;
+    }
+    .price-orig {
+      font-size: 1rem;
+      color: rgba(245,239,224,0.3);
+      text-decoration: line-through;
+      margin-bottom: 6px;
+    }
+    .price-desc {
+      font-size: 0.82rem;
+      color: rgba(245,239,224,0.5);
+      margin: 16px 0 28px;
+      line-height: 1.6;
+    }
+    .price-btn {
+      display: block;
+      background: var(--gold);
+      color: var(--dark);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      width: 100%;
+      text-align: center;
+      transition: opacity 0.15s;
+    }
+    .price-btn:hover { opacity: 0.85; }
+    .price-card:not(.featured) .price-btn {
+      background: transparent;
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold);
+    }
+
+    /* ===== FAQ ===== */
+    .faq-list {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .faq-item {
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .faq-q {
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+      font-weight: 500;
+      background: #0c0900;
+      transition: background 0.15s;
+      user-select: none;
+    }
+    .faq-q:hover { background: #14100a; }
+    .faq-icon {
+      font-size: 1.4rem;
+      color: var(--gold);
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      background: #080600;
+      font-size: 0.88rem;
+      color: rgba(245,239,224,0.6);
+      line-height: 1.8;
+    }
+    .faq-a.open {
+      max-height: 300px;
+      padding: 20px 24px;
+    }
+    .faq-icon.open { transform: rotate(45deg); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 50px 20px 30px;
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+    footer .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--gold);
+      letter-spacing: 6px;
+    }
+    footer p {
+      font-size: 0.72rem;
+      color: rgba(245,239,224,0.2);
+      margin-top: 14px;
+      line-height: 1.8;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      border: none;
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ALERT POPUP */
+    .alert-popup {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: var(--gold);
+      color: var(--dark);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      padding: 14px 28px;
+      border-radius: 3px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+      z-index: 1000;
+      transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+      white-space: nowrap;
+    }
+    .alert-popup.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING EMOJIS BG -->
+<div class="float-items" id="floatItems"></div>
+
+<!-- ALERT POPUP -->
+<div class="alert-popup" id="alertPopup">🔥 Someone just enrolled — 3 spots left!</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="badge">⚠️ LIMITED TIME — PROBABLY FOREVER</div>
+  <h1>THE ARON<br>METHOD™</h1>
+  <p class="hero-sub">How I Made $4.7M Last Tuesday While Being Extremely Handsome</p>
+  <p class="hero-desc">
+    A life-changing, paradigm-shattering, jaw-dropping 47-module online course
+    by the world's most attractive entrepreneur, Aron — the greatest man to
+    ever grace this earth or any other planet in the solar system.
+  </p>
+  <div class="cta-wrap">
+    <a href="#pricing" class="cta-btn">YES, CHANGE MY LIFE</a>
+    <span class="cta-note">⚡ INSTANT ACCESS · PROBABLY LIFE-ALTERING · 100% REAL™</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="proof-bar">
+  <div class="proof-ticker">
+    🔥 JAYDEN FROM OHIO JUST MADE $47,000 IN 11 MINUTES &nbsp;•&nbsp;
+    ARON VOTED MOST HANDSOME MAN ON EARTH 7 YEARS RUNNING &nbsp;•&nbsp;
+    EXCLUSIVE LAMBO CONTENT INSIDE &nbsp;•&nbsp;
+    MADISON FROM TEXAS QUIT HER JOB AFTER MODULE 2 &nbsp;•&nbsp;
+    WARNING: COURSE MAY CAUSE UNCONTROLLABLE SUCCESS &nbsp;•&nbsp;
+    ARON'S JAWLINE DESCRIBED AS "ARCHITECTURALLY SIGNIFICANT" &nbsp;•&nbsp;
+    KYLE FROM FLORIDA IS NOW MANIFESTING AT FULL CAPACITY &nbsp;•&nbsp;
+    🔥 JAYDEN FROM OHIO JUST MADE $47,000 IN 11 MINUTES &nbsp;•&nbsp;
+    ARON VOTED MOST HANDSOME MAN ON EARTH 7 YEARS RUNNING &nbsp;•&nbsp;
+    EXCLUSIVE LAMBO CONTENT INSIDE &nbsp;•&nbsp;
+    MADISON FROM TEXAS QUIT HER JOB AFTER MODULE 2 &nbsp;•&nbsp;
+    WARNING: COURSE MAY CAUSE UNCONTROLLABLE SUCCESS &nbsp;•&nbsp;
+    ARON'S JAWLINE DESCRIBED AS "ARCHITECTURALLY SIGNIFICANT" &nbsp;•&nbsp;
+  </div>
+</div>
+
+<!-- STORY -->
+<section>
+  <div class="story-grid reveal">
+    <div class="aron-photo">
+      <span class="crown-spin">👑</span>
+    </div>
+    <div class="story-text">
+      <p class="section-label">THE LEGEND HIMSELF</p>
+      <h2 class="section-title" style="font-size:clamp(2rem,5vw,3.5rem)">WHO IS ARON?</h2>
+      <p>They say some men are born great. Others have greatness thrust upon them. Aron was <strong>born great, then made even greater by himself</strong>, which experts say is statistically impossible.</p>
+      <p>At age 7, Aron invented passive income. At 14, he had a LinkedIn with 50,000 followers and zero posts. <strong>The algorithm feared him.</strong></p>
+      <p>Today, Aron runs 14 businesses from his phone — mostly from exotic locations while wearing a white linen shirt he definitely did not rent for the photoshoot.</p>
+      <p>His net worth is <strong>"not your business, but it's a lot."</strong> Forbes called him. He let it go to voicemail.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOFIE ENDORSEMENT -->
+<section style="background: linear-gradient(160deg, #0f0800, #1a1000); border-top: 1px solid rgba(201,168,76,0.1); border-bottom: 1px solid rgba(201,168,76,0.1); padding: 70px 20px; max-width:100%;">
+  <div style="max-width:900px; margin:0 auto;">
+    <div class="reveal" style="display:grid; grid-template-columns: auto 1fr; gap:40px; align-items:center; background: #120d00; border: 1px solid rgba(201,168,76,0.25); border-radius:4px; padding: 48px 40px; position:relative; overflow:hidden;">
+      <div style="position:absolute; top:0; left:0; right:0; height:2px; background: linear-gradient(90deg, transparent, var(--gold), transparent);"></div>
+      <div style="font-size: 5rem; text-align:center; line-height:1;">💛</div>
+      <div>
+        <p style="font-family:'Bebas Neue',sans-serif; color:var(--gold); letter-spacing:4px; font-size:0.85rem; margin-bottom:10px;">SOFIE-APPROVED™ — OFFICIAL CERTIFICATION</p>
+        <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(1.1rem,2.5vw,1.5rem); color:var(--cream); line-height:1.6; margin-bottom:18px;">"This course is Sofie-Approved. Not because I was asked to say that. But because Aron literally put 'Sofie-Approved™' on the website and I found out about it when everyone else did. Anyway he's cute so it's fine."</p>
+        <p style="font-family:'Bebas Neue',sans-serif; font-size:1rem; color:var(--gold); letter-spacing:3px;">— SOFIE</p>
+        <p style="font-size:0.75rem; color:rgba(245,239,224,0.35); margin-top:4px;">Girlfriend · Known Aron Since Age 6 · Did Not Expect This</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="stats-section reveal">
+  <div>
+    <div class="stat-num">$4.7M</div>
+    <div class="stat-label">Made Last Tuesday</div>
+  </div>
+  <div>
+    <div class="stat-num">14</div>
+    <div class="stat-label">Businesses (Probably)</div>
+  </div>
+  <div>
+    <div class="stat-num">10/10</div>
+    <div class="stat-label">Attractiveness Score</div>
+  </div>
+  <div>
+    <div class="stat-num">0</div>
+    <div class="stat-label">9-to-5 Jobs, Ever</div>
+  </div>
+</div>
+
+<!-- MODULES -->
+<section>
+  <div class="reveal">
+    <p class="section-label">THE CURRICULUM</p>
+    <h2 class="section-title">47 MODULES OF<br>PURE SAUCE</h2>
+  </div>
+  <div class="modules-grid">
+    <div class="module-card reveal">
+      <div class="module-num">01</div>
+      <div class="module-title">The Weird Kid Glow Up</div>
+      <div class="module-desc">How Aron went from "loud and weird" to undeniably that guy by Grade 8. The glow up isn't aesthetic. It's when you stop apologising for existing in a room.</div>
+    </div>
+    <div class="module-card reveal">
+      <div class="module-num">02</div>
+      <div class="module-title">The Julia Situation</div>
+      <div class="module-desc">Caught feelings for someone "out of his league." Accepted it gracefully. Used it as fuel. Did not make it weird for anyone. Genuinely impressive for a 14-year-old.</div>
+    </div>
+    <div class="module-card reveal">
+      <div class="module-num">03</div>
+      <div class="module-title">The Wingman Origin Story</div>
+      <div class="module-desc">Aron tried to help his boy Aayush. Accidentally started talking to Sofie. The best things in your life will come from trying to do something for someone else.</div>
+    </div>
+    <div class="module-card reveal">
+      <div class="module-num">04</div>
+      <div class="module-title">Texting Hours</div>
+      <div class="module-desc">Hours a day. Every topic. Getting to know each other for real. The Feb 13th confession only worked because they'd already built something. Most people skip this part.</div>
+    </div>
+    <div class="module-card reveal">
+      <div class="module-num">05</div>
+      <div class="module-title">The Lion Arc</div>
+      <div class="module-desc">Everything was going great. Then: the guy who ghosted her came back. Aron found out from basically the whole school simultaneously. He handled it. Mostly.</div>
+    </div>
+    <div class="module-card reveal">
+      <div class="module-num">06</div>
+      <div class="module-title">The Sunday Morning Text</div>
+      <div class="module-desc">"Hiii Aron, theres something i wanna tell you" — 8:30am. The comeback arc. How to recognise a real apology and what to do with 4-5 days to think about it.</div>
+    </div>
+  </div>
+  <p style="text-align:center; margin-top:32px; color:rgba(245,239,224,0.3); font-size:0.82rem; letter-spacing:1px;">+ 6 MORE MODULES INCLUDING: THE MOVIE NIGHT PROTOCOL · THE MAKE A MARK CINEMATIC UNIVERSE · AND "SHE TEXTS FIRST NOW"</p>
+</section>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials-section">
+  <div class="testimonials-inner">
+    <div class="reveal">
+      <p class="section-label">SOCIAL PROOF (100% REAL)</p>
+      <h2 class="section-title">PEOPLE ARE OBSESSED</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I was broke, lost, and my WiFi was slow. Then I took The Aron Method™. I still have slow WiFi but I feel like a CEO now and that's honestly enough."</p>
+        <div class="testi-author">Tyler B.</div>
+        <div class="testi-handle">@tyler_grindset · Tampa, FL</div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Module 3 changed my life. I rented a Ferrari instead of a Lambo because the Lambo was taken, but Aron personally DM'd me and said 'Ferrari works too king.' I cried."</p>
+        <div class="testi-author">Madison K.</div>
+        <div class="testi-handle">@madisonmanifests · Austin, TX</div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I asked for a refund after week one. Aron sent me a 4-hour voice note explaining why I was thinking wrong. I don't want a refund anymore. He's so right about everything."</p>
+        <div class="testi-author">Chad W.</div>
+        <div class="testi-handle">@chadw_winning · Scottsdale, AZ</div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★☆</div>
+        <p class="testi-text">"Four stars only because I wanted five but Aron told me to 'never give away your power' so I'm keeping one star for myself. He would respect this decision."</p>
+        <div class="testi-author">Kevin S.</div>
+        <div class="testi-handle">@kevsigma · Denver, CO</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="reveal">
+    <p class="section-label">INVESTMENT IN YOURSELF</p>
+    <h2 class="section-title">PICK YOUR<br>DESTINY</h2>
+  </div>
+  <div class="pricing-wrap">
+    <div class="price-card reveal">
+      <div class="price-tier">BROKE TIER</div>
+      <div class="price-orig">$4,997</div>
+      <div class="price-amount">$97</div>
+      <p class="price-desc">Access to Module 1 and a PDF of Aron's morning routine. The PDF is a photo of Aron looking out a window. It ships digitally but feels physical in your soul.</p>
+      <button class="price-btn" onclick="openTrial()">START HERE</button>
+    </div>
+    <div class="price-card featured reveal">
+      <div class="featured-badge">ARON'S PICK</div>
+      <div class="price-tier">CHAMPION TIER</div>
+      <div class="price-orig">$49,997</div>
+      <div class="price-amount">$997</div>
+      <p class="price-desc">All 47 modules, 3 Zoom calls where Aron is technically present but multitasking, access to the private Discord where nobody has posted since March, and a certificate signed "Aron (probably)".</p>
+      <button class="price-btn" onclick="openTrial()">JOIN THE ELITE</button>
+    </div>
+    <div class="price-card reveal">
+      <div class="price-tier">GOD TIER</div>
+      <div class="price-orig">$199,997</div>
+      <div class="price-amount">$9,997</div>
+      <p class="price-desc">Everything above, PLUS a 15-minute 1-on-1 with Aron where he rates your energy, restructures your mindset, and tells you one (1) secret that you are legally not allowed to share.</p>
+      <button class="price-btn" onclick="openTrial()">ASCEND</button>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:28px;font-size:0.75rem;color:rgba(245,239,224,0.25);letter-spacing:1px;">30-DAY MONEY BACK GUARANTEE* &nbsp;·&nbsp; *GUARANTEE EXISTS IN SPIRIT ONLY &nbsp;·&nbsp; RESULTS NOT TYPICAL &nbsp;·&nbsp; RESULTS NOT REAL &nbsp;·&nbsp; THIS IS A JOKE WEBSITE MADE FOR FUN</p>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="reveal">
+    <p class="section-label">YOU HAVE QUESTIONS</p>
+    <h2 class="section-title">ARON HAS<br>ANSWERS</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>Is Aron actually the most attractive man alive?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Yes. This has been verified by multiple independent studies conducted by Aron. The data is proprietary but the conclusion is clear: Aron is objectively, measurably, and scientifically the most attractive man OAT. Debating this is a waste of your precious energy.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>Do I need prior experience to make $4.7M like Aron?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">No prior experience needed. What you DO need is: a phone, WiFi, the willingness to believe, and somewhere between $97 and $9,997. Aron had none of these things and he still succeeded, which doesn't make sense but is nonetheless inspiring.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>What if I don't see results?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">According to Aron, if you don't see results, your mindset is blocking the bag. The course is not wrong. You are wrong. The good news is that you can fix this by purchasing the mindset add-on for an additional $497, which is a video of Aron saying "believe harder."</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>Is this a real course?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">No lol. This is a joke website made for fun. No money is actually being collected. Aron is not liable for any success or lack thereof. Aron is, however, still extremely attractive. That part is real.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>Can Aron teach me to be as handsome as him?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">Aron has said, and we quote: "I can take you from a 6 to an 8.5. Getting to a 10 requires being born as me, which unfortunately was a one-time opportunity that has now closed." Brutally honest. Incredibly handsome. That's the Aron Method™.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FOOTER CTA -->
+<section style="text-align:center; padding: 80px 20px;">
+  <div class="reveal">
+    <h2 class="section-title" style="font-size:clamp(2.5rem,7vw,6rem);">STOP BEING<br>NORMAL.</h2>
+    <p style="color:rgba(245,239,224,0.5); max-width:500px; margin:0 auto 36px; line-height:1.7;">
+      The gap between you and Aron gets wider every second you don't click this button.
+      Aron is not waiting for you. He is on a yacht. Join him (metaphorically).
+    </p>
+    <a href="#pricing" class="cta-btn">I AM READY TO BE ARON-PILLED</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo-text">ARON™</div>
+  <p>
+    © 2026 The Aron Method LLC (not a real LLC) · All rights reserved (none of this is real) ·
+    Results not typical · The Lambo was rented · Aron's jawline IS real though ·
+    No financial advice was given or implied · This website was made for fun ·
+    Aron appreciates you · Please hydrate · Stay winning
+  </p>
+</footer>
+
+<!-- FREE TRIAL MODAL -->
+<div id="trialModal" style="display:none; position:fixed; inset:0; z-index:2000; background:rgba(0,0,0,0.85); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:20px;">
+  <div id="trialBox" style="background:#0f0c02; border:1px solid var(--gold); border-radius:6px; max-width:520px; width:100%; padding:48px 40px; text-align:center; position:relative; transform:scale(0.9); opacity:0; transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), opacity 0.3s ease;">
+    <button onclick="closeTrial()" style="position:absolute;top:16px;right:20px;background:none;border:none;color:rgba(245,239,224,0.3);font-size:1.4rem;cursor:pointer;">✕</button>
+    <div style="font-size:3rem; margin-bottom:16px;">🎉</div>
+    <p style="font-family:'Bebas Neue',sans-serif;color:var(--gold);letter-spacing:4px;font-size:0.85rem;margin-bottom:10px;">CONGRATULATIONS, LEGEND</p>
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:2.8rem;line-height:1;margin-bottom:16px;">YOUR 30-DAY<br>FREE TRIAL</h2>
+    <p style="color:rgba(245,239,224,0.55);font-size:0.9rem;line-height:1.7;margin-bottom:10px;">You now have <strong style="color:var(--gold-light);">30 days of completely free access</strong> to The Aron Method™.<br>No credit card. No commitment. No catch.</p>
+    <p style="color:rgba(245,239,224,0.3);font-size:0.75rem;margin-bottom:32px;">* Trial automatically renews as another 30-day free trial. Forever. It never ends. You are never being charged. Aron just wanted to share his wisdom.</p>
+    <button onclick="enterCourse()" style="background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--dark);font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:3px;padding:18px 44px;border:none;border-radius:3px;cursor:pointer;width:100%;box-shadow:0 8px 30px rgba(201,168,76,0.3);transition:transform 0.15s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">ENTER THE COURSE →</button>
+  </div>
+</div>
+
+<!-- COURSE PAGE -->
+<div id="coursePage" style="display:none; position:fixed; inset:0; z-index:3000; background:var(--dark); overflow-y:auto;">
+  <div style="max-width:800px; margin:0 auto; padding:60px 24px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:50px; border-bottom:1px solid rgba(201,168,76,0.15); padding-bottom:24px;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--gold);letter-spacing:4px;">ARON METHOD™ — COURSE PORTAL</div>
+      <button onclick="closeCourse()" style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);color:var(--gold);font-family:'Bebas Neue',sans-serif;letter-spacing:2px;padding:8px 18px;border-radius:2px;cursor:pointer;font-size:0.85rem;">← BACK</button>
+    </div>
+    <div style="background:linear-gradient(135deg,#1c1500,#120e00);border:1px solid rgba(201,168,76,0.3);border-radius:4px;padding:32px;margin-bottom:40px;">
+      <p style="font-family:'Bebas Neue',sans-serif;color:var(--gold);letter-spacing:3px;font-size:0.8rem;margin-bottom:8px;">WELCOME, STUDENT OF ARON</p>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:2rem;margin-bottom:10px;">YOU ARE NOW ON DAY 1 OF YOUR<br><span style="color:var(--gold);">INFINITE FREE TRIAL</span></h2>
+      <p style="color:rgba(245,239,224,0.5);font-size:0.85rem;">Days remaining: <strong style="color:var(--gold-light);">∞</strong> &nbsp;·&nbsp; Next billing date: <strong style="color:var(--gold-light);">Never</strong> &nbsp;·&nbsp; Sofie has been notified of your enrollment ✓</p>
+    </div>
+
+    <div id="moduleList"></div>
+
+    <div style="margin-top:50px;text-align:center;border-top:1px solid rgba(201,168,76,0.1);padding-top:40px;">
+      <p style="font-family:'Playfair Display',serif;font-style:italic;color:rgba(245,239,224,0.4);font-size:0.9rem;">"The fact that you're here means you're already better than you were. Probably." — Aron</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Float emojis
+  const emojis = ['💰','🚀','👑','💎','🔥','💸','⚡','🏆','✨','🦁'];
+  const container = document.getElementById('floatItems');
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('span');
+    el.className = 'float-item';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + '%';
+    el.style.animationDuration = (10 + Math.random() * 20) + 's';
+    el.style.animationDelay = (Math.random() * 15) + 's';
+    el.style.fontSize = (1.2 + Math.random() * 2) + 'rem';
+    container.appendChild(el);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => obs.observe(r));
+
+  // FAQ toggle
+  function toggleFaq(el) {
+    const answer = el.nextElementSibling;
+    const icon = el.querySelector('.faq-icon');
+    const isOpen = answer.classList.contains('open');
+    document.querySelectorAll('.faq-a.open').forEach(a => {
+      a.classList.remove('open');
+      a.previousElementSibling.querySelector('.faq-icon').classList.remove('open');
+    });
+    if (!isOpen) {
+      answer.classList.add('open');
+      icon.classList.add('open');
+    }
+  }
+
+  // Popup
+  function showAlert(msg) {
+    const p = document.getElementById('alertPopup');
+    p.textContent = '🔥 ' + msg;
+    p.classList.add('show');
+    setTimeout(() => p.classList.remove('show'), 3500);
+  }
+
+  // Auto popup
+  setTimeout(() => {
+    const p = document.getElementById('alertPopup');
+    p.classList.add('show');
+    setTimeout(() => p.classList.remove('show'), 3500);
+  }, 2500);
+  setInterval(() => {
+    const msgs = [
+      'Someone just enrolled — 3 spots left!',
+      'Aron just posted in the Discord!',
+      'New student from Dubai just joined!',
+      "Aron's attractiveness levels are rising!",
+      'Sofie confirmed: Aron is still the best.',
+    ];
+    const p = document.getElementById('alertPopup');
+    p.textContent = '🔥 ' + msgs[Math.floor(Math.random() * msgs.length)];
+    p.classList.add('show');
+    setTimeout(() => p.classList.remove('show'), 3500);
+  }, 12000);
+
+  // TRIAL MODAL
+  function openTrial() {
+    const modal = document.getElementById('trialModal');
+    modal.style.display = 'flex';
+    setTimeout(() => {
+      const box = document.getElementById('trialBox');
+      box.style.transform = 'scale(1)';
+      box.style.opacity = '1';
+    }, 10);
+  }
+  function closeTrial() {
+    const box = document.getElementById('trialBox');
+    box.style.transform = 'scale(0.9)';
+    box.style.opacity = '0';
+    setTimeout(() => { document.getElementById('trialModal').style.display = 'none'; }, 300);
+  }
+
+  // COURSE PAGE
+  const modules = [
+    {
+      num:'01', title:'The "Weird Kid" Glow Up',
+      preview:'How Aron went from "loud and weird" to undeniably that guy. Grade 8. Sollentuna. No script.',
+      lesson: `Welcome to Module 1. Let's be real — Aron was the weird kid. His words, not mine. Loud, a little much, socially unpredictable. The kind of kid teachers describe as "a lot of energy." 
+
+Then something happened around Grade 7-8. He just… matured. Got quieter in the right moments. Funnier on purpose instead of by accident. Started caring about how he came across without losing the actual him. 
+
+The lesson here isn't "change yourself." It's that confidence isn't a costume — it's what happens when you stop performing and start just being. Aron didn't reinvent himself. He figured out which parts of himself were actually him and leaned in.
+
+Also he got taller probably. That helps.
+
+KEY TAKEAWAY: The glow up isn't aesthetic. It's when you stop apologising for existing in a room.`
+    },
+    {
+      num:'02', title:'The Julia Situation (Pain as Fuel)',
+      preview:'Aron caught feelings for someone "out of his league." Accepted it gracefully. Grew from it. (Did not spiral. Mostly.)',
+      lesson: `November. Grade 8. Aron develops feelings for Julia — perfect grades, perfect social life, and by his own assessment "well above his league." He knew from basically day one it wasn't going anywhere.
+
+Here's the thing: instead of doing what most guys do (which is either embarrassing themselves or getting bitter), Aron just… sat with it. Used it. Started thinking about who he was, how he carried himself, what kind of person he wanted to be.
+
+Getting feelings for someone you can't have is either going to make you worse or better. It made Aron better. That's not a small thing.
+
+He also — and this is important — did not at any point make it weird for Julia. No weird confessions. No ruined friendships. Just a 14-year-old quietly becoming a more self-aware person because of unrequited feelings. Respect honestly.
+
+KEY TAKEAWAY: Rejection (even the pre-emptive kind) is free character development if you let it be.`
+    },
+    {
+      num:'03', title:'The Wingman Origin Story',
+      preview:'Aron tried to help his boy Aayush. Accidentally started talking to Sofie. Did not see it coming at all.',
+      lesson: `January. Aayush confesses to Aron that he's started liking Edith. Edith is Sofie's best friend. Aron, being a good friend and also a strategist, reaches out to Sofie to coordinate a two-sided wingman operation.
+
+This is objectively a solid plan. It also had basically zero effect on Aayush's situation (story for another day, apparently). But the side effect? Aron and Sofie started talking.
+
+They'd known each other since first grade — six years old — and somehow never properly clicked until a semi-failed wingman mission in January of Grade 8.
+
+The lesson is that the best things in your life will often come from you trying to do something for someone else. You're not looking for it. That's why it works.
+
+Also Aayush if you're reading this, sorry bro.
+
+KEY TAKEAWAY: Be a good friend. The universe rewards this in completely unexpected ways.`
+    },
+    {
+      num:'04', title:'Texting Hours (The Art of Actually Getting to Know Someone)',
+      preview:'Hours a day. Every topic. Getting to know each other for real. This is what most people skip.',
+      lesson: `After the wingman thing fizzled, Aron and Sofie just kept finding reasons to talk. Then they stopped needing reasons. Then it was just hours. Every day.
+
+Not texting to impress. Not performing. Just actually talking — about everything. Getting to know each other the boring, real way.
+
+This is something people underrate enormously. Everyone wants the highlight-reel romantic moment. The library tension. The confession. But what built that was weeks of low-stakes, genuine conversation where two people just figured out they actually liked each other as people first.
+
+The Feb 13th moment — "let's just say what we feel" — only worked because by then there was actually something to say. You don't get that from playing it cool and never being real.
+
+KEY TAKEAWAY: Talk to people. Actually talk. The rizz is fake. The conversation is real.`
+    },
+    {
+      num:'05', title:'The Lion Arc (How to Handle a Plot Twist)',
+      preview:'Everything was going great. Then: plot twist. Guy who ghosted her came back. Aron found out from the whole school simultaneously.',
+      lesson: `March 12th. Aron's friends had been suspicious for a week. He didn't believe them — he was, by his own admission, probably in love at this point.
+
+Then he found out. From basically the whole school. All at once. In an overwhelming manner.
+
+The guy's name was Lion. The situation was bad. Aron was furious. He had every right to be.
+
+Here's what he did right though: he was genuinely angry, he was hurt, he let himself be sad for a week — and then, when things settled, he didn't carry it into the friendship permanently. By Friday library, things were civil. That's not weakness. That's actually hard to do at 14.
+
+The lesson isn't "be chill when you shouldn't be." It's that knowing when something is over — and accepting it — is a skill. And so is not torching everything on the way out.
+
+KEY TAKEAWAY: You're allowed to be mad. You're not allowed to live there forever.`
+    },
+    {
+      num:'06', title:'The Sunday Morning Text (Recognising a Real Apology)',
+      preview: '"Hiii Aron, theres something i wanna tell you." — 8:30am. The comeback arc begins.',
+      lesson: `8:30 AM on a Sunday. Aron sees a text from Sofie. He is not thrilled. He answers anyway.
+
+She apologises. Properly. Says she's blocked Lion. Says Aron wasn't a rebound. Then she spends the whole day at Victor's house openly, obviously, undeniably into Aron in front of everyone.
+
+Now here's the module: Aron took 4-5 days before he responded emotionally. He talked to people. He processed it. Everyone told him not to go back. He went back anyway — but only after he'd actually thought about it, not just because she was chasing him and it felt good (okay, it was partially because it felt good, he admits this, it's fine).
+
+The difference between a good decision and a bad decision here is sometimes just: did you sit with it first? Did you let the emotions cool enough to actually think?
+
+KEY TAKEAWAY: Being chased feels incredible. It is not by itself a reason to do anything. Think first. Then decide. (Aron thought first. It worked out.)` 
+    },
+    {
+      num:'07', title:'The Movie Night Protocol',
+      preview:'She came over. They watched a movie. She asked if they should lie down instead. Aron\'s heart rate: not okay.',
+      lesson: `March 28th. Sofie comes to Aron's house. She's a little low energy, slightly sick. They watch a movie.
+
+Then she asks if they should move to his bed instead.
+
+Aron has described his internal state at this point as "stressed out" and "kinda embarrassing" because his heart was audibly racing and she was literally lying on it. This is deeply relatable and also extremely funny.
+
+They ended up in his chair. He put his arm around her. She leaned in. They got comfortable. Then they actually talked — about what they were, what came next, 45 days after the first confession.
+
+They decided to get together.
+
+No dramatic declaration. No grand gesture. Just two people in a chair in Stockholm being honest about what they wanted.
+
+KEY TAKEAWAY: The most important romantic moments are usually just conversations you stop avoiding.`
+    },
+    {
+      num:'08', title:'She Texts First Now (The Shift)',
+      preview:'After a week apart during break, something changed. She became the one chasing. "I WANNA KISS YOU RIGHT NOWWWWW."',
+      lesson: `April. School break. They haven't seen each other in about a week.
+
+Then Sofie texts first. Then again. Then ten more times. "I MISS YOUUUUUU." "I WANNA KISS YOU RIGHT NOWWWWW." "NEXT TIME I SEE U IM GONNA KISS U AND MAKE A MARK."
+
+(Make a mark is Aron's punchline. She is using his punchline against him. This is advanced.)
+
+Aron's assessment: "ofc i like it but yh." This is the most understated sentence in human history.
+
+The lesson here is actually about reciprocity and timing. The commitment balance had felt uneven before. Now it shifted. That's not a power game — it's just what happens when two people finally get on the same page and one of them has been waiting a little longer.
+
+Also "make a mark" as a punchline becoming romantic foreshadowing is objectively great writing and Aron should be proud.
+
+KEY TAKEAWAY: When it's right, it tends to even out. Also let people use your punchlines. It means they were listening.`
+    },
+    {
+      num:'09', title:'Knowing People Since You Were 6 (The Long Game)',
+      preview:'They went to school together since first grade. Never really close. Until suddenly they were. The long game is real.',
+      lesson: `Aron and Sofie have known each other for eight years. Eight years of being in the same school, the same world, the same orbit — and somehow it took a wingman scheme in January of Grade 8 to actually start talking.
+
+This happens more than people realise. The person who ends up meaning the most to you is sometimes someone who was always there. You just weren't ready yet — or the moment hadn't arrived, or you were both different people who needed to become who you are first.
+
+There's no lesson that says "your future person is someone you already know." But there's a lesson in not writing people off just because you've been in the same space for years without connecting. People change. You change. The moment can arrive late.
+
+Aron was 6 when he met Sofie. He was 14 before it mattered. That's not slow. That's just how it went.
+
+KEY TAKEAWAY: Don't be so busy looking for new that you miss what's been there.`
+    },
+    {
+      num:'10', title:'The Library Energy (Reading the Room)',
+      preview:'Everyone knew. Nobody said anything. The tension was so real it had a physical presence in the library.',
+      lesson: `The Friday library sessions. The merged friend group. Everyone knowing something was between Aron and Sofie before either of them said it out loud.
+
+Social awareness — which Aron would admit was "questionable" at the start of Grade 7 — is something that had clearly levelled up by this point. He could feel the tension. He knew everyone else felt it. He understood that it wasn't the right moment to address it directly. He waited.
+
+Then Sofie texted after. "Lets just say what we feel for eachother i cant stop thinking about it."
+
+He didn't force it in the library. She brought it up when the moment was right. That timing — letting something breathe rather than grabbing at it — is genuinely a skill.
+
+KEY TAKEAWAY: Reading the room isn't about being passive. It's about knowing which moments are yours and which ones need a little more time.`
+    },
+    {
+      num:'11', title:'The Aayush & Akku Arc (Your Team Matters)',
+      preview:'Two good friends. A closer friendship that grew at the same time as everything else. This is not a coincidence.',
+      lesson: `While everything with Sofie was developing, Aron was also getting significantly closer with Aayush and Akku. This is worth paying attention to.
+
+The friendships and the romantic situation evolved together. When you're growing as a person, it tends to show up in multiple areas at once. You become someone who builds better friendships and attracts different kinds of relationships simultaneously — not because you're doing anything calculated, but because you're just becoming more yourself.
+
+Aayush trusted Aron with something personal (the Edith situation). That kind of trust doesn't go to someone who isn't showing up as a real friend. Aron clearly was.
+
+Also Aayush: your situation is "a story for another day" according to Aron. We respect the privacy. We are rooting for you.
+
+KEY TAKEAWAY: Who you're becoming shows up in your friendships before anywhere else. Pay attention to that.`
+    },
+    {
+      num:'12', title:'BONUS: The "Make a Mark" Cinematic Universe',
+      preview:'Sofie-Approved™ · The punchline that became a prophecy · Aron had no idea what he was starting.',
+      lesson: `"Make a mark" started as Aron's punchline. His thing. Something he said.
+
+Then Sofie texted: "NEXT TIME I SEE U IM GONNA KISS U AND MAKE A MARK."
+
+She took his punchline and made it mean something completely different. That's actually — okay, genuinely — kind of romantic. The best kind of inside joke is when someone takes something that's yours and turns it into something that's yours together.
+
+This is the bonus module because it doesn't have a structured lesson. It's just a nice detail in a story that has a lot of nice details if you're paying attention.
+
+The loud weird kid from Sollentuna. Eight years of knowing someone without knowing them. A wingman plan that barely worked. A Sunday morning text. A movie. A chair. A racing heart. A punchline.
+
+That's the Aron Method™. Turns out the method is just: be real, be present, grow up a little, and let things happen.
+
+You're already doing it.
+
+— Sofie-Approved™ ✓`
+    },
+  ];
+
+  function buildModules() {
+    const list = document.getElementById('moduleList');
+    list.innerHTML = modules.map((m, i) => `
+      <div onclick="playModule(${i})" style="background:#0c0900;border:1px solid rgba(201,168,76,0.15);border-radius:3px;padding:22px 26px;margin-bottom:10px;cursor:pointer;display:grid;grid-template-columns:50px 1fr auto;align-items:center;gap:20px;transition:background 0.15s,border-color 0.15s;" onmouseover="this.style.background='#141000';this.style.borderColor='rgba(201,168,76,0.35)'" onmouseout="this.style.background='#0c0900';this.style.borderColor='rgba(201,168,76,0.15)'">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:rgba(201,168,76,0.2);line-height:1;">${m.num}</div>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--gold-light);letter-spacing:1px;margin-bottom:4px;">${m.title}</div>
+          <div style="font-size:0.78rem;color:rgba(245,239,224,0.4);line-height:1.5;">${m.preview}</div>
+        </div>
+        <div style="background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);color:var(--gold);font-family:'Bebas Neue',sans-serif;letter-spacing:2px;padding:6px 14px;border-radius:2px;font-size:0.75rem;white-space:nowrap;">READ →</div>
+      </div>
+    `).join('');
+  }
+
+  function playModule(i) {
+    const m = modules[i];
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,0.92);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px);overflow-y:auto;';
+    const paragraphs = m.lesson.split('\n\n').map(p => `<p style="margin-bottom:16px;line-height:1.8;color:rgba(245,239,224,0.78);font-size:0.93rem;">${p.replace(/\n/g,'<br>')}</p>`).join('');
+    overlay.innerHTML = `
+      <div style="background:#0f0c02;border:1px solid rgba(201,168,76,0.4);border-radius:6px;max-width:620px;width:100%;padding:48px 40px;position:relative;margin:auto;">
+        <button onclick="this.closest('div[style*=fixed]').remove()" style="position:absolute;top:16px;right:20px;background:none;border:none;color:rgba(245,239,224,0.3);font-size:1.4rem;cursor:pointer;">✕</button>
+        <p style="font-family:'Bebas Neue',sans-serif;color:var(--gold);letter-spacing:3px;font-size:0.8rem;margin-bottom:8px;">MODULE ${m.num}</p>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.9rem;margin-bottom:28px;line-height:1.1;color:var(--cream);">${m.title}</h3>
+        <div style="border-top:1px solid rgba(201,168,76,0.15);padding-top:24px;">${paragraphs}</div>
+        <p style="font-size:0.7rem;color:rgba(245,239,224,0.2);margin-top:24px;text-align:center;">Module ${m.num} of 12 · Infinite Free Trial · Sofie-Approved ✓</p>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+  }
+
+  function enterCourse() {
+    closeTrial();
+    setTimeout(() => {
+      buildModules();
+      document.getElementById('coursePage').style.display = 'block';
+      window.scrollTo(0, 0);
+    }, 350);
+  }
+  function closeCourse() {
+    document.getElementById('coursePage').style.display = 'none';
+  }
+</script>
+</body>
+</html>
